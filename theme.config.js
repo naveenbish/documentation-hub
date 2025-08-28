@@ -1,19 +1,19 @@
 import Badge from "./components/Badge";
 
 const theme = {
-  titleSuffix: " | 100xdocs",
+  titleSuffix: "",
   search: true,
   unstable_flexsearch: true,
   unstable_staticImage: true,
   floatTOC: true,
   font: false,
-  github: "https://github.com/thatbeautifuldream/100xdocs",
-  projectLink: "https://github.com/thatbeautifuldream/100xdocs",
+  github: "https://github.com/naveenbish/documentation-hub",
+  projectLink: "https://github.com/naveenbish/documentation-hub",
   logo: () => (
     <>
       <Badge text="TS" />
       <h1>
-        100xdocs <span style={{ opacity: 0.2 }}></span>
+        Doc Station <span style={{ opacity: 0.2 }}></span>
       </h1>
     </>
   ),
@@ -41,13 +41,13 @@ const theme = {
         <meta name="msapplication-TileColor" content="#000000" />
         <meta
           name="description"
-          content="This website consists of docs related to the 100xdevs Cohort, which is split up into week wise sessions."
+          content="This website consists of docs related to the Doc Station, which is split up into week wise sessions."
         />
         <meta
           name="description"
-          content="This website consists of docs related to the 100xdevs Cohort, which is split up into week wise sessions."
+          content="This website consists of docs related to the Doc Station, which is split up into week wise sessions."
         />
-        <meta name="author" content="Milind Mishra" />
+        <meta name="author" content="Naveen Bisht" />
         <meta
           property="og:url"
           content="https://100xdocs.vercel.app/ogimage.png"
@@ -56,23 +56,23 @@ const theme = {
         <meta property="og:locale" content="en_US" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="692" />
-        <meta property="og:title" content={`${props.title} | 100xdocs`} />
+        <meta property="og:title" content={`${props.title}`} />
         <meta
           property="og:description"
-          content="This website consists of docs related to the 100xdevs Cohort, which is split up into week wise sessions."
+          content="This website consists of docs related to the Doc Station, which is split up into week wise sessions."
         />
         <meta
           property="og:image"
           content="https://100xdocs.vercel.app/ogimage.png"
         />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@milindstwt" />
-        <meta name="twitter:creator" content="@milindstwt" />
+        <meta name="twitter:site" content="@NitinBi64120443" />
+        <meta name="twitter:creator" content="@NitinBi64120443" />
       </>
     );
   },
   darkMode: true,
-  footerText: `${new Date().getFullYear()} © Milind Mishra`,
+  footerText: `${new Date().getFullYear()} © Doc Station`,
   nextThemes: {
     defaultTheme: "dark",
   },

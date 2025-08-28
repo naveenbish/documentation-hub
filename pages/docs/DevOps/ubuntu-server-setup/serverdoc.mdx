@@ -1,0 +1,154 @@
+import Callout from "../../../../components/Callout";
+import CopyBlock from "../../../../components/CopyBlock"
+
+# SetupUbuntuNewServer
+
+When we deploy a new Ubuntu server, it usually comes with the **root** user and a **password**. Hackers immediately attempt brute-force attacks against root login.  
+To harden the server, we set up a dedicated user with `sudo` privileges, configure SSH key authentication, and disable root login.
+
+---
+
+## 1. SSH Into the Server
+
+Log in as `root` with the password provided by your hosting provider:
+
+```bash
+ssh root@<server-ip>
+```
+<CopyBlock text="ssh root@<server-ip>" />
+
+---
+
+## 2. Update the Server
+
+Always update the package list and upgrade existing packages first:
+
+```bash
+apt update && apt upgrade -y
+```
+
+---
+
+## 3. Create a New User
+
+Create a new user (replace `errorop` with your username):
+
+```bash
+adduser errorop
+```
+
+---
+
+## 4. Set a Password for the New User
+
+Assign a password for the new user:
+
+```bash
+passwd errorop
+```
+
+---
+
+## 5. Create the `wheel` Group and Add User
+
+Create the `wheel` group (if it doesn’t exist):
+
+```bash
+groupadd -f wheel
+```
+
+Add the user to `wheel`:
+
+```bash
+usermod -aG wheel errorop
+```
+
+---
+
+## 6. Grant `wheel` Group Sudo Access
+
+Edit the sudoers file safely:
+
+```bash
+visudo
+```
+
+Uncomment or add this line:
+
+```
+%wheel ALL=(ALL) ALL
+```
+
+This gives all users in the `wheel` group full sudo privileges.
+
+---
+
+## 7. Configure SSH Key Authentication
+
+On your **local machine**, generate an RSA key pair if you don’t have one:
+
+```bash
+ssh-keygen -t rsa -b 4096
+```
+
+Copy the public key to the server:
+
+```bash
+ssh-copy-id -i ~/.ssh/id_rsa.pub errorop@<server-ip>
+```
+
+Now you can log in without entering a password:
+
+```bash
+ssh errorop@<server-ip>
+```
+
+---
+
+## 8. Disable Root Login and Password Authentication
+
+Edit the SSH daemon config:
+
+```bash
+nano /etc/ssh/sshd_config
+```
+
+Change or add the following lines:
+
+```
+PermitRootLogin no
+PasswordAuthentication no
+```
+
+Save and exit.
+
+Reload SSH:
+
+```bash
+systemctl reload sshd
+```
+
+---
+
+## 9. Test Access
+
+Open a **new terminal** and test logging in:
+
+```bash
+ssh errorop@<server-ip>
+```
+
+Make sure everything works before closing your existing root session.
+
+---
+
+## ✅ Summary
+
+- SSH into server as root.  
+- System updated (`apt update && apt upgrade`).  
+- New user created and password assigned.  
+- `wheel` group created and configured in `sudoers`.  
+- SSH key authentication (RSA) set up.  
+- Root login and password login disabled.  
+
+Your Ubuntu server is now hardened against brute force attacks. 🚀  
