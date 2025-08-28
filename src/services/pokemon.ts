@@ -1,6 +1,12 @@
 // Need to use the React-specific entry point to import createApi
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
-import type { Pokemon } from './types'
+
+type Pokemon = {
+  id: string
+  name: string
+  species: { name: string }
+  sprites: { front_shiny: string }
+}
 
 // Define a service using a base URL and expected endpoints
 export const pokemonApi = createApi({

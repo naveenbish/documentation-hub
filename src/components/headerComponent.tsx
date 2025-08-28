@@ -7,7 +7,7 @@ const NavItem = ['Home', 'Nav1', 'Nave2'];
 
 export default function HeaderComponent() {
   return (
-    <section className="container sticky top-10 m-auto p-4 dark:bg-green-800 bg-blue-300 rounded-full">
+    <section className="container sticky top-10 m-auto p-4 dark:bg-green-800/40 bg-blue-300/40 rounded-full backdrop-blur-3xl">
       <div className="flex justify-between items-center px-10">
         {/* logo */}
         <div className="text-2xl font-bold">Documentation Hub</div>
