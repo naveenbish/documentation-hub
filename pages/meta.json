@@ -1,0 +1,26 @@
+{
+  "*": {
+    "type": "page"
+  },
+  "index": {
+    "title": "Home",
+    "hidden": true,
+    "theme": {
+      "layout": "raw"
+    }
+  },
+  "docs": {
+    "title": "Docs"
+  },
+  "assignments": {
+    "title": "Assignments"
+  },
+  "privacy-policy": {
+    "title": "Privacy",
+    "hidden": true
+  },
+  "terms-of-service": {
+    "title": "TOS",
+    "hidden": true
+  }
+}
