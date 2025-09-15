@@ -1,0 +1,25 @@
+# Steps to Rename the Server Names
+
+### Step 1
+```bash
+hostnamectl set-hostname your-server-new-name
+```
+
+### Step 2
+Now check hostname by typing:
+```bash
+hostname
+```
+
+### Step 3
+Edit the hosts file:
+```bash
+vim /etc/hosts
+```
+And add this line:
+```bash
+127.0.1.1 customer-connect-bot
+```
+
+### Step 4
+Save and exit.
